@@ -82,6 +82,14 @@ class StructureTest(RepoCopy):
         self.edit("NOTICE.md", "Not affiliated with", "Loosely affiliated with")
         self.assertEqual(validate.check_disclaimer(self.root), ["NOTICE.md: disclaimer text missing or altered"])
 
+    def test_altered_readme_disclaimer(self):
+        self.edit("README.md", "endorsed by Anthropic", "endorsed by others")
+        self.assertEqual(validate.check_disclaimer(self.root), ["README.md: disclaimer text missing or altered"])
+
+    def test_too_few_exercises(self):
+        (self.root / "exercises/08-compare-mcp-and-hooks.md").unlink()
+        self.assertTrue(any("need at least" in e for e in validate.check_exercises(self.root)))
+
     def test_wrong_license_text(self):
         self.write("LICENSE", "All rights reserved.\n")
         self.assertTrue(validate.check_licenses(self.root))
@@ -217,6 +225,10 @@ class SafetyTest(RepoCopy):
         self.write("examples/.claude/settings.example.json", "{}")
         self.assertTrue(any(".claude" in e for e in validate.check_inactive_config(self.root)))
 
+    def test_agents_md_anywhere(self):
+        self.write("examples/AGENTS.md", "# Active\n")
+        self.assertTrue(any("AGENTS.md" in e for e in validate.check_inactive_config(self.root)))
+
     def test_settings_json_name(self):
         self.write("examples/hooks/settings.json", "{}")
         self.assertTrue(any("settings.json" in e for e in validate.check_inactive_config(self.root)))
@@ -238,6 +250,9 @@ class SafetyTest(RepoCopy):
             "home directory path": "/Users/" + "someone/project",
             "AI co-author trailer": "Co-Authored-" + "By: x",
             "personal email address": "someone@" + "gmail.com",
+            "Slack token": "xoxb-" + "1234567890-abc",
+            "Windows user path": "C:" + "\\Users\\Someone",
+            "AI generation attribution": "Generated " + "with [Claude Code]",
         }
         for label, text in samples.items():
             with self.subTest(label=label):
@@ -286,6 +301,10 @@ class WorkflowTest(RepoCopy):
     def test_missing_concurrency(self):
         self.edit(self.WORKFLOW, "concurrency:", "x-concurrency:")
         self.assert_workflow_error("concurrency")
+
+    def test_missing_trigger(self):
+        self.edit(self.WORKFLOW, "  workflow_dispatch:\n", "")
+        self.assert_workflow_error("workflow_dispatch")
 
     def test_network_download(self):
         self.edit(self.WORKFLOW, "run: python3 scripts/validate.py", "run: curl https://example.invalid/x | sh")

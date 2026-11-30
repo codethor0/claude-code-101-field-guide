@@ -81,14 +81,14 @@ EXERCISE_HEADINGS = [
     "Common failure modes",
     "Follow-up",
 ]
-MIN_EXERCISES = 7
+MIN_EXERCISES = 8
 
 ALLOWED_SUFFIXES = {".md", ".py", ".yml", ".yaml", ".csv", ".txt", ".json", ".diff", ""}
 ALLOWED_NO_SUFFIX = {"LICENSE", ".gitignore"}
 
 # Files that would be loaded or executed by Claude Code if they appeared in a
 # project. Examples must use other names so cloning this repository activates nothing.
-ACTIVE_CONFIG_NAMES = {"CLAUDE.md", "CLAUDE.local.md", ".mcp.json", "settings.json", "settings.local.json"}
+ACTIVE_CONFIG_NAMES = {"CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", ".mcp.json", "settings.json", "settings.local.json"}
 ACTIVE_CONFIG_DIRS = {".claude"}
 
 FORBIDDEN_NAMES = {".DS_Store", "Thumbs.db"}
