@@ -22,5 +22,7 @@ Notable changes to this repository. Dates are ISO 8601.
 - Exercises 6 and 7 start sessions in an explicit permission mode and no longer assume a particular last commit.
 - Lesson 2 lists `rm` among the commands `acceptEdits` approves; Lesson 12 explains the `.env` deny patterns correctly.
 - CONTRIBUTING and MAINTENANCE list all four check commands that CI runs.
+- Practice setup stops on errors, and review instructions cover staged and untracked changes.
+- Permission, hook, and MCP guidance reflects the documented limits. The security policy leads with the available contact route.
 
 Content reviewed against official sources on 2026-11-29.

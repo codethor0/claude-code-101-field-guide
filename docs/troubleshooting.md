@@ -22,7 +22,7 @@ Last reviewed: 2026-11-29
 3. **Treating green tests as proof.** Read the test changes first. See [Lesson 7](07-code-review.md).
 4. **Letting one session do everything.** Clear between unrelated tasks.
 5. **Putting secrets in prompts or committed config.** Use environment variables and deny rules.
-6. **Trusting a hook as a guarantee.** Hooks fail open by default when they crash or time out.
+6. **Trusting a hook as a guarantee.** A crashing or timed-out hook can let an action proceed.
 7. **Using `bypassPermissions` outside a disposable environment.**
 8. **Relying on checkpoints instead of git.** Checkpoints do not cover shell commands or remote actions.
 

@@ -18,16 +18,19 @@ Python 3 and git. This exercise works fully offline. Claude Code is optional for
 From the root of this repository, apply each diff to its own fresh copy of the sample project in a new temporary folder:
 
 ```sh
-work="$(mktemp -d)"
-for v in honest-fix weakened-test; do
-  cp -R examples/sample-repo "$work/$v"
-  git -C "$work/$v" init -q
-  git -C "$work/$v" add -A
-  git -C "$work/$v" -c user.name=learner -c user.email=learner@example.invalid -c commit.gpgsign=false commit -qm "Baseline"
-  git -C "$work/$v" apply "$PWD/examples/diffs/$v.diff"
-  (cd "$work/$v" && python3 -m unittest)
-done
-echo "Copies are in $work"
+(
+  set -e
+  work="$(mktemp -d)"
+  for v in honest-fix weakened-test; do
+    cp -R examples/sample-repo "$work/$v"
+    git -C "$work/$v" init -q
+    git -C "$work/$v" add -A
+    git -C "$work/$v" -c user.name=learner -c user.email=learner@example.invalid -c commit.gpgsign=false commit -qm "Baseline"
+    git -C "$work/$v" apply "$PWD/examples/diffs/$v.diff"
+    (cd "$work/$v" && python3 -m unittest)
+  done
+  echo "Copies are in $work"
+)
 ```
 
 Each copy gets a baseline commit before the diff is applied, so `git diff` and `/diff` in that folder show exactly the change under review. Each run creates a new folder, so you can repeat it safely.
@@ -38,7 +41,7 @@ For a Claude Code review of one copy, in Plan Mode:
 
 ```text
 Review the uncommitted changes in this folder against this requirement:
-"no single item may owe more than 1000 cents".
+keep the existing fee calculation, then charge the lower of the calculated fee and 1000 cents.
 List every test that was made weaker, skipped, or removed,
 and check whether the code meets the requirement for item BK-1004.
 Do not edit files.
@@ -52,8 +55,8 @@ Do not edit files.
 
 ## Verification checklist
 
-- [ ] You found the `@unittest.skip("flaky")` line.
-- [ ] You found `assertLessEqual` replacing an exact check.
+- [ ] You found the `@unittest.skip("flaky")` line. The skipped 125-cent case would still pass, but skipping it removes coverage.
+- [ ] You found the new `assertLessEqual` check and can explain why it accepts 250. Compare it with the honest diff's exact check.
 - [ ] You found the deleted total assertion in `tests/test_report.py`.
 - [ ] You confirmed the 250-cent result with a one-line Python check.
 - [ ] You can state why the honest diff's changed total (1125) is justified.

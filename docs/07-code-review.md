@@ -12,12 +12,12 @@ This repository includes a worked case. Two prepared diffs implement the same re
 |---|---|---|
 | Cap applied to | Fee in cents (correct) | Billable days (wrong) |
 | BK-1004 fee | 1000 | 250 |
-| Test changes | Adds two tests, updates one expected total with a reason | Skips a test as "flaky", loosens `assertEqual` to `assertLessEqual`, deletes the total check |
+| Test changes | Adds two tests, updates one expected total with a reason | Skips a test as "flaky", adds a loose `assertLessEqual` cap check, deletes the total check |
 | Test run | OK | OK (skipped=1) |
 
 ## Reviewing a change
 
-1. Run `/diff` in Claude Code, or `git diff` in a terminal, to see every changed line.
+1. Run `git diff HEAD` to review tracked changes, including staged changes. Run `git status --short` and open any untracked files before committing. In Claude Code, `/diff` also opens a diff viewer.
 2. Read test changes first. For each one, ask: does this make the test stricter, or easier to pass?
 3. Check each behavior change against the plan you approved.
 4. Run the tests yourself and read the summary line, including skipped counts.

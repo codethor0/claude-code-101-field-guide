@@ -58,7 +58,7 @@ Hooks can also print JSON for finer control, such as a `permissionDecision` of a
 
 ## Failure handling: hooks can fail open
 
-Read this before relying on a hook for safety. By default, a `PreToolUse` hook that crashes, exits with an unexpected code, or times out does **not** block the action. Examples:
+Read this before relying on a hook for safety. With `onFailure` unset, a `PreToolUse` command hook that crashes, exits with an unexpected code, or times out usually lets the action proceed. On native Windows without Git Bash, some shell-form hook failures can block instead. Examples:
 
 - `python3` is not on the PATH where Claude Code runs.
 - The script has a syntax error after an edit.
@@ -68,7 +68,7 @@ Newer versions add an `onFailure` field; setting it to `"block"` makes failures 
 
 Defense in depth for the sample project:
 
-1. Permission deny rules for `.env` files, which apply in every mode. The example denies both `**/.env` and `**/.env.*`, so variants such as `config/.env.production` are covered as well as the plain file.
+1. Permission deny rules for `.env` files, which apply in every mode. For built-in file tools, the example denies both `**/.env` and `**/.env.*`, covering variants such as `config/.env.production`. These rules do not control what arbitrary subprocesses do.
 2. The hook in [examples/hooks](../examples/hooks/block_env_edits.py), which blocks malformed input instead of allowing it and has its own tests.
 3. A CLAUDE.md line explaining the rule, so the model does not keep trying.
 
@@ -80,7 +80,7 @@ Defense in depth for the sample project:
 
 ## Practical takeaway
 
-Use hooks to check rules automatically, test them like code, and back them with deny rules because a failing hook lets the action through by default.
+Use hooks to check rules automatically, test them like code, and use permission rules alongside them. Check the failure behavior on the platform where the hook runs.
 
 ## Official reference
 

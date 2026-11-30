@@ -17,7 +17,7 @@ Skipping Explore produces plans built on guesses. Skipping Plan produces large d
 
 ## Plan Mode in practice
 
-Enter Plan Mode with Shift+Tab until the status bar shows it, by starting a prompt with `/plan`, or with `claude --permission-mode plan`. Claude reads files and writes a plan; edits stay blocked until you approve. When you approve, you can choose how edits are handled next. Ctrl+G opens the plan in your editor so you can change it before approving.
+Enter Plan Mode with Shift+Tab until the status bar shows it, by starting a prompt with `/plan`, or with `claude --permission-mode plan`. With permission bypass disabled, Claude reads files, runs exploratory commands, and proposes a plan before editing your source. Shell commands can still run during planning. When you approve the plan, you choose how edits are handled next. Ctrl+G opens the plan in your editor so you can change it before approving.
 
 ## Example: the fee cap, step by step
 

@@ -25,7 +25,7 @@ Eight candidate rules:
 
 ## Copy-ready prompt
 
-After writing `CLAUDE.md` in the practice copy, start a new session with `claude --permission-mode default`, so each edit asks for approval, and ask:
+Write the project `CLAUDE.md` in the practice copy and draft the user rules separately. For rule 7, see the project deny rules in [Lesson 12](../docs/12-hooks.md#failure-handling-hooks-can-fail-open). You can finish offline by comparing the two drafts with the examples. To test the project instructions, start a new session in the practice copy with `claude --permission-mode default` and ask:
 
 ```text
 Add a function that returns the average late fee for the sample CSV.

@@ -18,13 +18,20 @@ Lessons [9](../docs/09-subagents.md) and [10](../docs/10-skills.md). The practic
 Run this from the root of your clone of this guide. It installs both examples in the practice copy only, never in the guide itself:
 
 ```sh
-guide="$PWD"
-cd ~/cc101-practice
-mkdir -p .claude/agents .claude/skills/release-notes
-cp "$guide/examples/subagents/read-only-reviewer.md" .claude/agents/
-cp "$guide/examples/skills/release-notes/SKILL.md" .claude/skills/release-notes/
-git tag v0.1.0 "$(git rev-list --max-parents=0 HEAD)"
-git log --oneline
+(
+  set -e
+  guide="$PWD"
+  test -f "$guide/examples/subagents/read-only-reviewer.md"
+  test -f "$guide/examples/skills/release-notes/SKILL.md"
+  cd ~/cc101-practice
+  test -d .git
+  test -f loans/fees.py
+  git tag v0.1.0 "$(git rev-list --max-parents=0 HEAD)"
+  mkdir -p .claude/agents .claude/skills/release-notes
+  cp "$guide/examples/subagents/read-only-reviewer.md" .claude/agents/
+  cp "$guide/examples/skills/release-notes/SKILL.md" .claude/skills/release-notes/
+  git log --oneline
+)
 ```
 
 The tag marks your first commit, so the release notes cover everything since the starting point. In the log, note the hash of the fee-cap commit from Exercise 3.
@@ -63,4 +70,4 @@ The reviewer has only read and search tools, so it cannot run `git` itself. The 
 
 ## Follow-up
 
-Apply the weakened diff from Exercise 4 in a fresh copy, run the reviewer on it, and score its findings: confirmed, false positive, or missed.
+Use the weakened copy from Exercise 4. Run `git diff HEAD` there, give the reviewer that uncommitted diff, and score its findings: confirmed, false positive, or missed.

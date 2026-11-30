@@ -24,9 +24,11 @@ Every server you connect extends what the agent can read and do, so connecting o
 | Project | `.mcp.json` at the project root, committed | Everyone who clones the repo |
 | User | Your user configuration | Only you, in every project |
 
-When the same server is defined in more than one scope, local wins over project, and project over user. In an interactive session, servers from a project's `.mcp.json` stay pending until you approve them. That approval step matters, but it is not universal: per the docs, non-interactive runs (`claude -p`), the Agent SDK, and cloud sessions cannot show the prompt and load project-scoped servers without asking. Before running Claude Code non-interactively in a repository you did not write, read its `.mcp.json`. The docs describe the `disabledMcpjsonServers` setting for blocking a specific project server in every mode.
+When the same server is defined in more than one scope, local wins over project, and project over user. Interactive sessions normally ask you to approve servers from a project's `.mcp.json`. That approval step matters, but it is not universal: per the docs, non-interactive runs (`claude -p`), the Agent SDK, and cloud sessions outside a Claude Project thread cannot show the prompt and load project-scoped servers without asking. Before running Claude Code non-interactively in a repository you did not write, read its `.mcp.json`. The docs describe the `disabledMcpjsonServers` setting for blocking a specific project server in every mode.
 
 ## Adding and inspecting servers
+
+These examples show command syntax. The endpoint and local server script are illustrative, so use them only as a reference.
 
 ```sh
 claude mcp add --transport http issue-tracker https://mcp.issues.example/mcp

@@ -4,7 +4,9 @@ This repository contains documentation, a small synthetic Python project, inert 
 
 ## Reporting a problem
 
-Report a security concern privately using GitHub's "Report a vulnerability" option under the repository's Security tab. If that option is unavailable, open an issue that says only that you have a private security report, without details, and the maintainer will arrange a private channel.
+Open an issue titled "Private security contact requested" and ask the maintainer for a private channel. The issue is public. Keep affected files, reproduction details, credentials, and other sensitive information out of it. Send the report after the maintainer provides a private channel.
+
+If GitHub's "Report a vulnerability" option is available in the Security tab, you can send the report there directly.
 
 Relevant reports include:
 

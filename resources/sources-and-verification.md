@@ -41,7 +41,6 @@ Last reviewed: 2026-11-29
 | Topic | Status |
 |---|---|
 | "Explore, Plan, Code, Commit" as an official named workflow | Not found as a single named workflow. The docs advise exploring first and planning before editing. Lesson 5 presents the four steps as this guide's grouping. |
-| A dedicated security warning section for hooks | Not read in full. Lesson 12's advice to review hook scripts is this guide's own guidance. |
 | Prices and plan limits | Left out on purpose. They change often; see the official pricing page. |
 | Exact auto-mode model and version requirements | Left out. They vary by provider and version; see [Permission modes](https://code.claude.com/docs/en/permission-modes). |
 

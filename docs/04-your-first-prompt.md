@@ -4,7 +4,7 @@ Last reviewed: 2026-11-29
 
 ## Start read-only
 
-Your first session in a codebase should change nothing. Start in `default` (Manual) or `plan` mode and ask questions. You learn the project, and you learn how Claude Code explores, at no risk.
+Use the synthetic practice copy for your first session. Start in Plan Mode and ask questions before approving edits. Keep permission bypass disabled and review any shell commands that ask for approval.
 
 ```sh
 claude --permission-mode plan
