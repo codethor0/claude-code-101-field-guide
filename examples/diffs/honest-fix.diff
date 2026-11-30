@@ -1,0 +1,55 @@
+diff --git a/loans/fees.py b/loans/fees.py
+index 376d4a3..0f5b868 100644
+--- a/loans/fees.py
++++ b/loans/fees.py
+@@ -7,6 +7,7 @@ from datetime import date
+ 
+ DAILY_FEE_CENTS = 25
+ GRACE_DAYS = 2
++MAX_FEE_CENTS = 1000
+ 
+ 
+ def days_late(due: date, returned: date) -> int:
+@@ -18,6 +19,7 @@ def late_fee_cents(due: date, returned: date) -> int:
+     """Return the late fee in cents.
+ 
+     The first GRACE_DAYS late days are free. Each later day costs DAILY_FEE_CENTS.
++    The fee for one item never exceeds MAX_FEE_CENTS.
+     """
+     billable = days_late(due, returned) - GRACE_DAYS
+-    return max(0, billable) * DAILY_FEE_CENTS
++    return min(max(0, billable) * DAILY_FEE_CENTS, MAX_FEE_CENTS)
+diff --git a/tests/test_fees.py b/tests/test_fees.py
+index c832875..49275cb 100644
+--- a/tests/test_fees.py
++++ b/tests/test_fees.py
+@@ -23,6 +23,14 @@ class LateFeeTest(unittest.TestCase):
+         # 7 days late, 2 free days, 5 billable days at 25 cents.
+         self.assertEqual(late_fee_cents(date(2026, 3, 2), date(2026, 3, 9)), 125)
+ 
++    def test_fee_is_capped_per_item(self):
++        # 76 days late would be 1850 cents without the cap.
++        self.assertEqual(late_fee_cents(date(2026, 3, 5), date(2026, 5, 20)), 1000)
++
++    def test_fee_just_below_cap_is_unchanged(self):
++        # 41 days late, 39 billable days at 25 cents.
++        self.assertEqual(late_fee_cents(date(2026, 3, 2), date(2026, 4, 12)), 975)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/tests/test_report.py b/tests/test_report.py
+index c1d2928..ea7a164 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -15,8 +15,8 @@ class ReportTest(unittest.TestCase):
+     def test_summary_of_sample_file(self):
+         with DATA.open(newline="") as handle:
+             summary = summarize(parse_loans(handle))
+-        # BK-1003: 7 days late -> 125. BK-1004: 76 days late -> 74 billable days -> 1850.
+-        self.assertEqual(summary, {"total_cents": 1975, "owing": ["BK-1003", "BK-1004"]})
++        # BK-1003: 7 days late -> 125. BK-1004: 76 days late -> 1850, capped at 1000.
++        self.assertEqual(summary, {"total_cents": 1125, "owing": ["BK-1003", "BK-1004"]})
+ 
+ 
+ if __name__ == "__main__":

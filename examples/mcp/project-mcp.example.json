@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "issue-tracker": {
+      "type": "http",
+      "url": "https://mcp.issues.example/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ISSUES_TOKEN}"
+      }
+    },
+    "local-docs": {
+      "command": "python3",
+      "args": ["tools/docs_server.py", "--read-only"],
+      "env": {
+        "DOCS_ROOT": "${DOCS_ROOT:-./docs}"
+      }
+    }
+  }
+}
