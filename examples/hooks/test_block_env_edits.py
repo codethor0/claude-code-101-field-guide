@@ -34,6 +34,18 @@ class BlockEnvEditsTest(unittest.TestCase):
     def test_blocks_env_variant(self):
         self.assertEqual(run(event("Edit", "/work/config/.env.production"))[0], 2)
 
+    def test_blocks_env_in_any_case(self):
+        self.assertEqual(run(event("Write", "/work/.ENV"))[0], 2)
+        self.assertEqual(run(event("Edit", "/work/.Env.Local"))[0], 2)
+
+    def test_blocks_unexpected_tool_name_type(self):
+        payload = json.dumps({"tool_name": ["Edit"], "tool_input": {"file_path": "/work/.env"}})
+        self.assertEqual(run(payload)[0], 2)
+
+    def test_blocks_non_string_path(self):
+        payload = json.dumps({"tool_name": "Edit", "tool_input": {"file_path": 42}})
+        self.assertEqual(run(payload)[0], 2)
+
     def test_does_not_block_similar_names(self):
         self.assertEqual(run(event("Edit", "/work/docs/env.md"))[0], 0)
         self.assertEqual(run(event("Edit", "/work/.environment"))[0], 0)
@@ -68,7 +80,7 @@ class SettingsExampleTest(unittest.TestCase):
         handler = settings["hooks"]["PreToolUse"][0]
         self.assertEqual(handler["matcher"], "Write|Edit")
         self.assertIn("block_env_edits.py", handler["hooks"][0]["command"])
-        self.assertIn("Read(./.env)", settings["permissions"]["deny"])
+        self.assertIn("Read(**/.env)", settings["permissions"]["deny"])
 
 
 if __name__ == "__main__":

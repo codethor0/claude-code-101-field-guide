@@ -33,7 +33,7 @@ Last reviewed: 2026-11-29
 | Hook locations, matcher syntax, JSON on stdin, `tool_input.file_path`, exit codes 0 and 2, other codes non-blocking, parallel execution, `$CLAUDE_PROJECT_DIR`, default 600-second timeout | Lesson 12 | [Hooks](https://code.claude.com/docs/en/hooks), [Hooks guide](https://code.claude.com/docs/en/hooks-guide) |
 | Failed or timed-out `PreToolUse` hooks do not block unless `onFailure` is `"block"` (v2.1.295+) | Lesson 12 | [Hooks](https://code.claude.com/docs/en/hooks) |
 | Settings files are reloaded when edited | Lesson 12 | [Settings](https://code.claude.com/docs/en/settings) |
-| Permission rule examples `Read(./.env)` and the space form for Bash prefixes | Lesson 12, examples | [Permissions](https://code.claude.com/docs/en/permissions) |
+| Permission rule syntax: `Read(./.env)` matches from the current directory only, `**/` patterns match at any depth, Edit rules cover the file-editing tools, and the space form for Bash prefixes | Lesson 12, examples | [Permissions](https://code.claude.com/docs/en/permissions) |
 | Comparison of CLAUDE.md, skills, subagents, MCP, hooks, plugins | Choosing an extension | [Features overview](https://code.claude.com/docs/en/features-overview) |
 
 ## Not confirmed, or deliberately left out
