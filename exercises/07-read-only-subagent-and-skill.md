@@ -15,23 +15,26 @@ Lessons [9](../docs/09-subagents.md) and [10](../docs/10-skills.md). The practic
 - [examples/subagents/read-only-reviewer.md](../examples/subagents/read-only-reviewer.md)
 - [examples/skills/release-notes/SKILL.md](../examples/skills/release-notes/SKILL.md)
 
-Install them in the practice copy only:
+Run this from the root of your clone of this guide. It installs both examples in the practice copy only, never in the guide itself:
 
 ```sh
+guide="$PWD"
+cd ~/cc101-practice
 mkdir -p .claude/agents .claude/skills/release-notes
-cp <guide>/examples/subagents/read-only-reviewer.md .claude/agents/
-cp <guide>/examples/skills/release-notes/SKILL.md .claude/skills/release-notes/
+cp "$guide/examples/subagents/read-only-reviewer.md" .claude/agents/
+cp "$guide/examples/skills/release-notes/SKILL.md" .claude/skills/release-notes/
 git tag v0.1.0 "$(git rev-list --max-parents=0 HEAD)"
+git log --oneline
 ```
 
-The tag marks your first commit, so the release notes cover everything since the starting point.
-
-Replace `<guide>` with the path to your clone of this guide.
+The tag marks your first commit, so the release notes cover everything since the starting point. In the log, note the hash of the fee-cap commit from Exercise 3.
 
 ## Copy-ready prompt
 
+Start Claude Code with `claude --permission-mode default` in `~/cc101-practice`, then replace `<fee-cap commit>` with the hash you noted:
+
 ```text
-Run git show HEAD, then pass that diff to the read-only-reviewer subagent and ask it to review it.
+Run git show <fee-cap commit>, then pass that diff to the read-only-reviewer subagent and ask it to review it.
 ```
 
 The reviewer has only read and search tools, so it cannot run `git` itself. The main session runs the command and hands over the diff; the reviewer reads it and the files it mentions.
@@ -43,7 +46,7 @@ The reviewer has only read and search tools, so it cannot run `git` itself. The 
 ## Expected result characteristics
 
 - The reviewer reports findings with file, line, and confidence, and changes nothing.
-- The release notes list the fee cap under Changed, with old and new behavior, and nothing that is not in the commit list.
+- The release notes list the fee cap under Changed, with old and new behavior, plus any other commits you made, and nothing that is not in the commit list.
 
 ## Verification checklist
 

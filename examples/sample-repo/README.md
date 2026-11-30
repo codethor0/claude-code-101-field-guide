@@ -29,12 +29,4 @@ The library wants a cap: no single item should owe more than 1000 cents (10.00).
 
 ## Rules for learners
 
-Work on a copy of this folder, not on the original, so you can always compare against the starting point:
-
-```sh
-cp -R examples/sample-repo ~/cc101-practice
-cd ~/cc101-practice
-git init && git add -A && git commit -m "Starting point"
-```
-
-The commit gives you a clean baseline for `git diff` and for undoing a change.
+Work on a copy of this folder, not on the original, so you can always compare against the starting point. Step 4 of the [README quick start](../../README.md#quick-start-for-a-complete-beginner) makes the copy in `~/cc101-practice` and commits a baseline. The commit gives you a clean starting point for `git diff` and for undoing a change.

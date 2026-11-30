@@ -68,7 +68,7 @@ Newer versions add an `onFailure` field; setting it to `"block"` makes failures 
 
 Defense in depth for the sample project:
 
-1. Permission deny rules for `.env` files, which apply in every mode. The example uses `Read(**/.env)` and `Edit(**/.env)` rather than `./.env`, because a `./` pattern matches only from the current directory and would miss `config/.env.production`.
+1. Permission deny rules for `.env` files, which apply in every mode. The example denies both `**/.env` and `**/.env.*`, so variants such as `config/.env.production` are covered as well as the plain file.
 2. The hook in [examples/hooks](../examples/hooks/block_env_edits.py), which blocks malformed input instead of allowing it and has its own tests.
 3. A CLAUDE.md line explaining the rule, so the model does not keep trying.
 

@@ -33,7 +33,7 @@ Before an action runs, Claude Code checks what the current permission mode allow
 | Mode | What it allows without asking | Good for |
 |---|---|---|
 | `default` (shown as Manual) | Reading and other actions that need no approval | Learning, unfamiliar code |
-| `acceptEdits` | Also file edits and common file commands such as `mkdir`, `mv`, `cp` | Iterating on a change you already approved |
+| `acceptEdits` | Also file edits and common filesystem commands such as `mkdir`, `mv`, `cp`, and `rm` | Iterating on a change you already approved |
 | `plan` | Reading and proposing; edits stay blocked until you approve a plan | Anything larger than a one-line fix |
 | `auto` | A classifier reviews actions in the background and blocks risky ones | Longer tasks where you accept that safety is reduced, not guaranteed |
 | `dontAsk` | Only pre-approved tools; everything else is denied | Scripted, non-interactive runs |

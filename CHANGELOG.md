@@ -14,4 +14,13 @@ Notable changes to this repository. Dates are ISO 8601.
 - `scripts/validate.py` with unit tests, and a read-only GitHub Actions workflow.
 - MIT license for code, CC BY 4.0 for written content, and a notice describing scope.
 
+### Fixed
+
+- The quick start now says to clone the guide first, and its copy step is safe to run twice.
+- Exercise 4 commits a baseline in each copy, so `git diff` and `/diff` show the change under review.
+- Exercise 7 installs its examples in the practice copy only and no longer contains a literal shell placeholder.
+- Exercises 6 and 7 start sessions in an explicit permission mode and no longer assume a particular last commit.
+- Lesson 2 lists `rm` among the commands `acceptEdits` approves; Lesson 12 explains the `.env` deny patterns correctly.
+- CONTRIBUTING and MAINTENANCE list all four check commands that CI runs.
+
 Content reviewed against official sources on 2026-11-29.

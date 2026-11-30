@@ -20,7 +20,7 @@ The requested feature: "No single item may owe more than 1000 cents."
 Plan this change, but do not edit anything yet:
 no single item may owe more than 1000 cents in late fees.
 List every file you would change, the exact new constant,
-the tests you would add (including values at and just below the cap),
+the tests you would add (one where the uncapped fee is above the cap, one just below it),
 and any existing test whose expected value must change, with the reason.
 ```
 

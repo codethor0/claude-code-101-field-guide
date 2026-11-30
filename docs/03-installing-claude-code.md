@@ -37,14 +37,14 @@ claude --version
 claude doctor
 ```
 
-`claude doctor` runs a diagnostic of your setup. Then start a session inside a project folder:
+`claude doctor` runs a diagnostic of your setup. Then start a session inside a project folder, choosing the permission mode explicitly:
 
 ```sh
 cd ~/cc101-practice
-claude
+claude --permission-mode plan
 ```
 
-The first start asks you to sign in. Claude Code works in the folder you start it from, so always start it from the project you mean to work on.
+The first start asks you to sign in. Claude Code works in the folder you start it from, so always start it from the project you mean to work on. Recent versions can start in `auto` mode when you omit the flag; see [Lesson 2](02-how-claude-code-works.md#permission-modes).
 
 ## Example: choosing a method
 

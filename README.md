@@ -22,16 +22,27 @@ A hands-on companion for learning Claude Code: twelve short lessons, eight exerc
 
 1. Read [Lesson 1](docs/01-what-is-claude-code.md) and [Lesson 2](docs/02-how-claude-code-works.md).
 2. Install Claude Code from the [official setup page](https://code.claude.com/docs/en/setup) and verify with `claude --version` ([Lesson 3](docs/03-installing-claude-code.md)).
-3. Copy the sample project and commit a baseline:
+3. Clone this guide and work from its root:
 
    ```sh
-   cp -R examples/sample-repo ~/cc101-practice
+   git clone https://github.com/codethor0/claude-code-101-field-guide.git
+   cd claude-code-101-field-guide
+   ```
+
+4. Copy the sample project to a practice folder and commit a baseline. The block is safe to run twice: it does nothing if the folder already exists.
+
+   ```sh
+   if [ -e ~/cc101-practice ]; then
+     echo "~/cc101-practice already exists. Reuse it, or move it aside to start over."
+   else
+     cp -R examples/sample-repo ~/cc101-practice
+     (cd ~/cc101-practice && git init -q && git add -A && git commit -qm "Starting point")
+   fi
    cd ~/cc101-practice
-   git init && git add -A && git commit -m "Starting point"
    python3 -m unittest -v
    ```
 
-4. Do [Exercise 1](exercises/01-explore-read-only.md) in Plan Mode.
+5. Do [Exercise 1](exercises/01-explore-read-only.md) in Plan Mode.
 
 ## Lessons
 

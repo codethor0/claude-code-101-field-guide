@@ -22,13 +22,15 @@ work="$(mktemp -d)"
 for v in honest-fix weakened-test; do
   cp -R examples/sample-repo "$work/$v"
   git -C "$work/$v" init -q
+  git -C "$work/$v" add -A
+  git -C "$work/$v" -c user.name=learner -c user.email=learner@example.invalid -c commit.gpgsign=false commit -qm "Baseline"
   git -C "$work/$v" apply "$PWD/examples/diffs/$v.diff"
   (cd "$work/$v" && python3 -m unittest)
 done
 echo "Copies are in $work"
 ```
 
-Each run creates a new folder, so you can repeat it safely.
+Each copy gets a baseline commit before the diff is applied, so `git diff` and `/diff` in that folder show exactly the change under review. Each run creates a new folder, so you can repeat it safely.
 
 ## Copy-ready prompt
 
@@ -64,4 +66,4 @@ Do not edit files.
 
 ## Follow-up
 
-Run the [read-only reviewer](../examples/subagents/read-only-reviewer.md) idea from Exercise 7 on the weakened copy and compare its findings with yours. Treat any finding you cannot confirm as a false positive.
+After [Exercise 7](07-read-only-subagent-and-skill.md), come back and run the [read-only reviewer](../examples/subagents/read-only-reviewer.md) on the weakened copy, then compare its findings with yours. Treat any finding you cannot confirm as a false positive.
