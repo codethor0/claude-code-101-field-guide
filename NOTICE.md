@@ -10,8 +10,8 @@ This repository is a companion written by codethor0 after completing the Claude 
 
 | Scope | License |
 |---|---|
-| Code and scripts: `scripts/`, `.github/workflows/`, and the `.py` files in `examples/` | [MIT](LICENSE) |
-| Original prose, tables, and written examples: `README.md`, `docs/`, `exercises/`, `resources/`, the non-code files in `examples/`, and other repository text | [CC BY 4.0](CONTENT_LICENSE.md) |
+| Code, scripts, and configuration: `scripts/`, `.github/workflows/`, and the `.py`, `.json`, and `.diff` files in `examples/` | [MIT](LICENSE) |
+| Original prose, tables, and written examples: `README.md`, `docs/`, `exercises/`, `resources/`, the Markdown and CSV files in `examples/`, and other repository text | [CC BY 4.0](CONTENT_LICENSE.md) |
 
 Code snippets, configuration examples, and prompt templates inside prose files are also available under the MIT license. Both licenses apply only to material authored for this repository.
 
