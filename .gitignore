@@ -1,0 +1,26 @@
+# OS and editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+
+# Active Claude Code configuration is never committed at the repository root.
+# Educational examples live under examples/ with non-active file names.
+/.claude/
+/CLAUDE.md
+/CLAUDE.local.md
+/.mcp.json
+
+# Local-only notes and agent state; never published
+.handoff/
+*.local.md
