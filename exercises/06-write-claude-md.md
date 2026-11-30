@@ -25,7 +25,7 @@ Eight candidate rules:
 
 ## Copy-ready prompt
 
-After writing `CLAUDE.md` in the practice copy, start a new session and ask:
+Write the project `CLAUDE.md` in the practice copy and draft the user rules separately. For rule 7, see the project deny rules in [Lesson 12](../docs/12-hooks.md#failure-handling-hooks-can-fail-open). You can finish offline by comparing the two drafts with the examples. To test the project instructions, start a new session in the practice copy with `claude --permission-mode default` and ask:
 
 ```text
 Add a function that returns the average late fee for the sample CSV.
@@ -43,6 +43,7 @@ Add a function that returns the average late fee for the sample CSV.
 - [ ] You compared it with [examples/claude-md/project-CLAUDE.md](../examples/claude-md/project-CLAUDE.md).
 - [ ] The test session followed at least the test and integer-cents rules.
 - [ ] The user-scope rules are not in the project file.
+- [ ] Afterwards, `git status` shows only the changes you meant to keep. Commit them in their own commit, or discard the generated function, so Exercise 7 starts from a known history.
 
 ## Common failure modes
 

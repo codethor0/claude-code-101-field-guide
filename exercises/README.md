@@ -21,7 +21,8 @@ Each exercise has an objective, prerequisites, input data, a copy-ready prompt, 
 
 ## Safety rules for every exercise
 
-- Work on a copy of the sample project, never on a real codebase.
+- Work on a copy of the sample project, never on a real codebase. Step 4 of the [README quick start](../README.md#quick-start-for-a-complete-beginner) creates it in `~/cc101-practice`.
+- Choose the permission mode when you start a session: `claude --permission-mode plan` to explore, `claude --permission-mode default` to approve each edit. Recent versions can start in `auto` mode, which does not ask before each edit.
 - Commit a baseline before you start so you can always compare and undo.
 - Never use real credentials, personal data, or production systems.
 - Nothing in this repository activates itself when cloned. Every configuration example is inert until you copy and rename it yourself, in your practice copy.

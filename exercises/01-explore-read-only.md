@@ -12,13 +12,10 @@ Claude Code installed and signed in ([Lesson 3](../docs/03-installing-claude-cod
 
 ## Input data
 
-A practice copy of [examples/sample-repo](../examples/sample-repo/README.md):
+A practice copy of [examples/sample-repo](../examples/sample-repo/README.md) in `~/cc101-practice` with a baseline commit. If you have not made it yet, run step 4 of the [README quick start](../README.md#quick-start-for-a-complete-beginner) from the root of this guide. Then start Claude Code in Plan Mode:
 
 ```sh
-cp -R examples/sample-repo ~/cc101-practice
-cd ~/cc101-practice
-git init && git add -A && git commit -m "Starting point"
-claude --permission-mode plan
+cd ~/cc101-practice && claude --permission-mode plan
 ```
 
 ## Copy-ready prompt

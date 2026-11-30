@@ -13,8 +13,8 @@ File names are compared case-insensitively, because `.ENV` and `.env` are the
 same file on the default macOS and Windows file systems.
 
 Limits: if Python is missing, the script crashes before main() runs, or the
-hook times out, Claude Code treats that as a non-blocking error by default and
-the edit proceeds. A hook is a guard, not a guarantee. Pair it with permission
+hook times out, Claude Code can let the edit proceed. A hook is a guard,
+not a guarantee. Pair it with permission
 deny rules for files that must never be touched.
 """
 

@@ -14,6 +14,8 @@ Every three months, or when a reader reports a difference:
    ```sh
    python3 -m unittest discover -s scripts
    python3 scripts/validate.py
+   (cd examples/sample-repo && python3 -m unittest)
+   python3 -m unittest discover -s examples/hooks
    ```
 
 5. Record the changes in [CHANGELOG.md](CHANGELOG.md).

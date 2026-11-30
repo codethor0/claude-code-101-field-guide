@@ -33,6 +33,8 @@ Corrections and improvements are welcome, especially fixes for outdated or inacc
    ```sh
    python3 -m unittest discover -s scripts
    python3 scripts/validate.py
+   (cd examples/sample-repo && python3 -m unittest)
+   python3 -m unittest discover -s examples/hooks
    ```
 
 4. Open a pull request describing what changed and why. Link the source for any factual change.

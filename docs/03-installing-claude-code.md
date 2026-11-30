@@ -18,7 +18,7 @@ Installation commands change. The table below records what the official setup pa
 | Homebrew cask | macOS, Linux | Manual | Stable and latest casks exist |
 | WinGet | Windows | Manual | |
 | Package managers (apt, dnf, apk) | Linux | Through your package manager | |
-| npm | Any platform with Node.js 22 or later | Manual | Do not install with `sudo` |
+| npm | Supported native platforms with Node.js 22 or later | Can update automatically | Do not install with `sudo` |
 
 On native Windows, the docs recommend Git for Windows so the Bash tool works. WSL does not need it.
 
@@ -37,14 +37,13 @@ claude --version
 claude doctor
 ```
 
-`claude doctor` runs a diagnostic of your setup. Then start a session inside a project folder:
+`claude doctor` runs a diagnostic of your setup. Once you have created the practice copy in the [README quick start](../README.md#quick-start-for-a-complete-beginner), start there with Plan Mode selected:
 
 ```sh
-cd ~/cc101-practice
-claude
+cd ~/cc101-practice && claude --permission-mode plan
 ```
 
-The first start asks you to sign in. Claude Code works in the folder you start it from, so always start it from the project you mean to work on.
+The first start asks you to sign in. Claude Code works in the folder you start it from, so always start it from the project you mean to work on. Recent versions can start in `auto` mode when you omit the flag; see [Lesson 2](02-how-claude-code-works.md#permission-modes).
 
 ## Example: choosing a method
 

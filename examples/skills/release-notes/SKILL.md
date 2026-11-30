@@ -10,7 +10,7 @@ Produce release notes for people who use the project, not for its developers.
 
 ## Steps
 
-1. List commits since the most recent tag with `git log --oneline <tag>..HEAD`. If there is no tag, ask which commit to start from.
+1. Read commits and their patches since the most recent tag with `git log -p <tag>..HEAD`. If there is no tag, ask which commit to start from.
 2. Group changes under: Added, Changed, Fixed. Skip internal refactors and test-only commits.
 3. Write one plain sentence per change describing the effect for a user.
 4. If a change alters an amount, a limit, or a default, state the old and new value.

@@ -14,24 +14,41 @@ A hands-on companion for learning Claude Code: twelve short lessons, eight exerc
 
 ## Prerequisites
 
-- Comfort with a terminal and basic git (`git status`, `git diff`, `git commit`).
+- A POSIX shell such as Bash or Zsh (Git Bash or WSL on Windows) and Git with a configured commit identity.
 - Python 3.9 or later for the sample project and the offline exercises.
-- For exercises that use Claude Code: a supported plan or Console account. Exercises 4 and 8 run fully offline.
+- For exercises that use Claude Code: a supported plan or Console account. Exercises 4 and 8 run fully offline. Exercises 5 and 6 also have offline options.
 
 ## Quick start for a complete beginner
 
 1. Read [Lesson 1](docs/01-what-is-claude-code.md) and [Lesson 2](docs/02-how-claude-code-works.md).
 2. Install Claude Code from the [official setup page](https://code.claude.com/docs/en/setup) and verify with `claude --version` ([Lesson 3](docs/03-installing-claude-code.md)).
-3. Copy the sample project and commit a baseline:
+3. Clone this guide and work from its root:
 
    ```sh
-   cp -R examples/sample-repo ~/cc101-practice
-   cd ~/cc101-practice
-   git init && git add -A && git commit -m "Starting point"
-   python3 -m unittest -v
+   git clone https://github.com/codethor0/claude-code-101-field-guide.git &&
+     cd claude-code-101-field-guide
    ```
 
-4. Do [Exercise 1](exercises/01-explore-read-only.md) in Plan Mode.
+4. Create a fresh practice folder and commit a baseline. If `~/cc101-practice` already contains a copy with a baseline commit, continue to step 5. To start fresh, move that folder aside first. If setup fails before making the baseline, fix the reported error and move the partial copy aside before retrying.
+
+   ```sh
+   (
+     set -e
+     practice="$HOME/cc101-practice"
+     test -f examples/sample-repo/loans/fees.py
+     mkdir "$practice"
+     cp -R examples/sample-repo/. "$practice/"
+     cd "$practice"
+     git init -q
+     git add -A
+     git commit -qm "Starting point"
+     python3 -m unittest -v
+   )
+   ```
+
+   Expect seven passing tests. The command leaves your terminal at the guide root.
+
+5. Do [Exercise 1](exercises/01-explore-read-only.md) in Plan Mode.
 
 ## Lessons
 
@@ -74,7 +91,7 @@ The validator checks structure, lesson coverage, links and anchors, exercise sec
 ## Security notes and known limitations
 
 - Nothing here runs when you clone it. Configuration examples live in `examples/` under non-active names; copy them only into a practice copy.
-- The hook example blocks malformed input, but by default Claude Code lets an action proceed when a hook crashes or times out. Read [Lesson 12](docs/12-hooks.md) before relying on any hook.
+- The hook example blocks malformed input it can read. A command hook that crashes or times out can let the action proceed under the default settings. Read [Lesson 12](docs/12-hooks.md) before relying on any hook.
 - Product details change. Every page has a `Last reviewed` date, and [resources/sources-and-verification.md](resources/sources-and-verification.md) lists what was verified and what was not.
 - Exercises describe expected characteristics, not exact output, because model output varies between runs.
 - This guide does not cover pricing, enterprise administration, or every command and setting.
