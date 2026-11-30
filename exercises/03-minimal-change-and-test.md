@@ -26,7 +26,7 @@ Do not commit.
 
 ## Expected result characteristics
 
-- `loans/fees.py` gains one constant and one changed return line.
+- `loans/fees.py` gains one constant, one docstring line, and one changed return line.
 - Two new tests in `tests/test_fees.py`; one expected total in `tests/test_report.py` changes from 1975 to 1125 with a comment.
 - The test run reports 9 tests, all passing, none skipped.
 

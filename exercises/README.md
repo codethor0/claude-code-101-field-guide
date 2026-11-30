@@ -14,7 +14,7 @@ Each exercise has an objective, prerequisites, input data, a copy-ready prompt, 
 | 4 | [Review diffs and catch weakened tests](04-review-diff-weakened-tests.md) | [7](../docs/07-code-review.md) | No, offline |
 | 5 | [Make context management decisions](05-context-decisions.md) | [6](../docs/06-context-management.md) | Optional |
 | 6 | [Write a CLAUDE.md](06-write-claude-md.md) | [8](../docs/08-claude-md.md) | Optional |
-| 7 | [Design a read-only subagent and a skill](07-read-only-subagent-and-skill.md) | [9](../docs/09-subagents.md), [10](../docs/10-skills.md) | Optional |
+| 7 | [Design a read-only subagent and a skill](07-read-only-subagent-and-skill.md) | [9](../docs/09-subagents.md), [10](../docs/10-skills.md) | Yes |
 | 8 | [Compare MCP and hook configurations](08-compare-mcp-and-hooks.md) | [11](../docs/11-mcp.md), [12](../docs/12-hooks.md) | No, offline |
 
 "Needs Claude Code" means a supported paid plan or Console account (see [Lesson 1](../docs/01-what-is-claude-code.md#who-can-use-it)). Offline exercises need only Python 3 and git.

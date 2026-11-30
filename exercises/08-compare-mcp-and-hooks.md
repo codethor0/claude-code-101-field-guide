@@ -31,7 +31,7 @@ python3 -m unittest discover -s examples/hooks -v
 
 - Exit 0 for the normal edit, exit 2 with a reason for `.env`, exit 2 for malformed input.
 - 10 hook tests pass.
-- Your MCP review notes: the token comes from `${ISSUES_TOKEN}`, not the file; the HTTP server is remote and needs trust; the stdio server runs a local program; project scope means approval is required.
+- Your MCP review notes: the token comes from `${ISSUES_TOKEN}`, not the file; the HTTP server is remote and needs trust; the stdio server runs a local program; project scope means approval is required in interactive sessions, but non-interactive runs (`claude -p`), the Agent SDK, and cloud sessions load project servers without asking.
 
 ## Verification checklist
 

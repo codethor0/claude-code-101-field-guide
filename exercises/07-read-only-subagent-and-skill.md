@@ -31,8 +31,10 @@ Replace `<guide>` with the path to your clone of this guide.
 ## Copy-ready prompt
 
 ```text
-Use the read-only-reviewer subagent to review the last commit.
+Run git show HEAD, then pass that diff to the read-only-reviewer subagent and ask it to review it.
 ```
+
+The reviewer has only read and search tools, so it cannot run `git` itself. The main session runs the command and hands over the diff; the reviewer reads it and the files it mentions.
 
 ```text
 /release-notes

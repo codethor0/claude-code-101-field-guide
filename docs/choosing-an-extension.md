@@ -9,7 +9,7 @@ Claude Code offers five ways to shape its behavior beyond a single prompt. They 
 | | CLAUDE.md | Skill | Subagent | MCP server | Hook |
 |---|---|---|---|---|---|
 | What it is | Standing instructions | A procedure loaded on demand | A separate helper with its own context | A connection to an external tool or data | Code run at a lifecycle event |
-| When it loads | Every session | Description always; body when used | When delegated to | Tools available while connected | Every time its event fires |
+| When it loads | Every session | Description by default, body when used; nothing until invoked if model invocation is disabled | When delegated to | Tools available while connected | Every time its event fires |
 | Context cost | Always paid | Small until used | Only its summary returns to you | Small while idle; results add up | None in the main window unless it adds context |
 | Enforces a rule? | No, it asks | No, it guides | Only through its tool limits | No | Yes, while it runs correctly |
 | Typical example | "Run `python3 -m unittest -v` before reporting done" | Release-notes procedure | Read-only reviewer | Issue tracker | Block edits to `.env` |

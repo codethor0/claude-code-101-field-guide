@@ -6,7 +6,7 @@ Last reviewed: 2026-11-29
 
 A skill is a folder with a `SKILL.md` file that teaches Claude Code a repeatable procedure: how to write release notes, how to run a migration checklist, how to format an incident summary. The folder can also hold supporting files the procedure needs.
 
-Claude sees each skill's short description so it knows the skill exists. The body loads only when the skill is used. That is why skills are a good home for long procedures that would bloat CLAUDE.md.
+By default, Claude sees each skill's short description so it knows the skill exists, and the body loads only when the skill is used. A skill with `disable-model-invocation: true` loads nothing until you invoke it yourself. Either way, skills are a good home for long procedures that would bloat CLAUDE.md.
 
 ## Where skills live
 

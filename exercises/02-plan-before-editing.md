@@ -28,7 +28,7 @@ and any existing test whose expected value must change, with the reason.
 
 - Adds a constant such as `MAX_FEE_CENTS = 1000` in `loans/fees.py`.
 - Applies the cap to the fee in cents, after the grace period and daily rate.
-- Adds a test where the uncapped fee would exceed 1000 and one just below it.
+- Adds a test where the uncapped fee would exceed 1000 and one just below the cap.
 - Says the report total for the sample CSV changes from 1975 to 1125, because BK-1004 drops from 1850 to 1000.
 
 ## Verification checklist

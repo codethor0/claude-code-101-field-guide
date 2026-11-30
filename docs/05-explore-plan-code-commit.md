@@ -23,7 +23,7 @@ Enter Plan Mode with Shift+Tab until the status bar shows it, by starting a prom
 
 1. **Explore.** "Where is the late fee calculated, and which tests cover it?"
 2. **Plan.** "Plan a per-item cap of 1000 cents. List the files you will change and the new tests. Do not edit yet."
-   A good plan adds `MAX_FEE_CENTS = 1000`, applies `min()` to the fee in cents (not to the days), adds a test at and below the cap, and updates the report test's expected total from 1975 to 1125 with the reason.
+   A good plan adds `MAX_FEE_CENTS = 1000`, applies `min()` to the fee in cents (not to the days), adds a test where the uncapped fee would exceed the cap and one just below it, and updates the report test's expected total from 1975 to 1125 with the reason.
 3. **Code.** Approve, let it edit and run `python3 -m unittest -v`.
 4. **Commit.** Run `/diff`, check every changed line against the plan, then ask for a commit.
 

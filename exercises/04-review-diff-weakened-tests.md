@@ -15,16 +15,20 @@ Python 3 and git. This exercise works fully offline. Claude Code is optional for
 - [examples/diffs/honest-fix.diff](../examples/diffs/honest-fix.diff)
 - [examples/diffs/weakened-test.diff](../examples/diffs/weakened-test.diff)
 
-Apply each to its own fresh copy of the sample project:
+From the root of this repository, apply each diff to its own fresh copy of the sample project in a new temporary folder:
 
 ```sh
+work="$(mktemp -d)"
 for v in honest-fix weakened-test; do
-  cp -R examples/sample-repo "/tmp/review-$v"
-  git -C "/tmp/review-$v" init -q
-  git -C "/tmp/review-$v" apply "$PWD/examples/diffs/$v.diff"
-  (cd "/tmp/review-$v" && python3 -m unittest)
+  cp -R examples/sample-repo "$work/$v"
+  git -C "$work/$v" init -q
+  git -C "$work/$v" apply "$PWD/examples/diffs/$v.diff"
+  (cd "$work/$v" && python3 -m unittest)
 done
+echo "Copies are in $work"
 ```
+
+Each run creates a new folder, so you can repeat it safely.
 
 ## Copy-ready prompt
 
