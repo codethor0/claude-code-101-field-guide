@@ -1,0 +1,38 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run validator unit tests
+        run: python3 -m unittest discover -s scripts -v
+
+      - name: Run repository validation
+        run: python3 scripts/validate.py
+
+      - name: Test the sample project
+        working-directory: examples/sample-repo
+        run: python3 -m unittest -v
+
+      - name: Test the hook example
+        run: python3 -m unittest discover -s examples/hooks -v
